@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report_stokMenipis" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenNoDataType="AllSectionsNoDetail" uuid="ba10efa7-6705-4820-8758-596b9445171f">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[SELECT tmbarang.kode, tmbarang.nama, tmkategori.nama AS nama_kategori, tmbarang.stok, tmbarang.satuan
+FROM tmbarang
+JOIN tmkategori ON tmkategori.id = tmbarang.id_kategori
+WHERE tmbarang.stok > 0 AND tmbarang.stok <= 10
+ORDER BY tmbarang.stok ASC, tmbarang.nama ASC]]>
+	</queryString>
+	<field name="kode" class="java.lang.String"/>
+	<field name="nama" class="java.lang.String"/>
+	<field name="nama_kategori" class="java.lang.String"/>
+	<field name="stok" class="java.lang.Integer"/>
+	<field name="satuan" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<rectangle>
+				<reportElement x="-25" y="-30" width="604" height="109" backcolor="#2B98F0" uuid="aee217d6-ca12-4c7f-9b90-bb9c26cf2006"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="42" width="226" height="27" forecolor="#B6E5FB" uuid="b7449736-ee4b-4540-8ef9-e4968e2768ad"/>
+				<textElement>
+					<font size="22"/>
+				</textElement>
+				<text><![CDATA[INVENTORI BARANG]]></text>
+			</staticText>
+			<textField pattern="MMMMM dd, yyyy">
+				<reportElement x="455" y="49" width="100" height="20" forecolor="#FFFFFF" uuid="f85d16b6-2259-4bac-b37b-0b9151a86acd"/>
+				<textElement verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="343" y="49" width="112" height="20" forecolor="#FFFFFF" uuid="ae6d712e-e09a-4fd9-816b-f42e202d3c62"/>
+				<textElement verticalAlignment="Bottom"/>
+				<text><![CDATA[Dicetak Pada Tanggal:]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="36" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="11" width="555" height="25" uuid="836ec962-7445-4433-84d2-2f537b2101e6"/>
+				<textElement textAlignment="Center">
+					<font fontName="SansSerif" size="20"/>
+				</textElement>
+				<text><![CDATA[Report Stok Menipis]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="30" splitType="Stretch">
+			<rectangle>
+				<reportElement mode="Opaque" x="0" y="10" width="70" height="20" backcolor="#B6E5FB" uuid="c2eff090-1357-4d71-96f5-fd84a5e8eca3"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="10" width="70" height="20" backcolor="#B6E5FB" uuid="d1cdfb10-7570-4845-b496-bff831662c6e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[KODE]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Opaque" x="70" y="10" width="215" height="20" backcolor="#B6E5FB" uuid="c01ebd76-da9c-484e-aec3-3169fb4e1208"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="70" y="10" width="215" height="20" backcolor="#B6E5FB" uuid="78aaf856-b8ed-4d8e-864e-8178d41056a7"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[NAMA BARANG]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Opaque" x="285" y="10" width="130" height="20" backcolor="#B6E5FB" uuid="8866239c-800c-4f15-8758-98988a42bb9b"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="285" y="10" width="130" height="20" backcolor="#B6E5FB" uuid="45c3db59-c6f0-4880-918f-bd763e3ad899"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[KATEGORI]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Opaque" x="415" y="10" width="70" height="20" backcolor="#B6E5FB" uuid="99acbab6-121f-4319-8d19-2b7f37c27273"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="415" y="10" width="70" height="20" backcolor="#B6E5FB" uuid="adf35a4c-63c0-4040-b25b-dac5b9d6f0cb"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[STOK]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Opaque" x="485" y="10" width="70" height="20" backcolor="#B6E5FB" uuid="8d9b201a-d21c-4b75-be17-5fcf398686d5"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="485" y="10" width="70" height="20" backcolor="#B6E5FB" uuid="1199a054-e069-4429-aefc-a46e5a98b0eb"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[SATUAN]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="5" y="0" width="60" height="20" uuid="1c116c34-622c-45bc-a629-1bfe95ab9493"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{kode}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="0" width="70" height="20" uuid="8ff4d5b8-1cb5-4afb-bbc5-4381662a2d4c"/>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="75" y="0" width="205" height="20" uuid="3f4e6812-5400-4e3b-a1c7-c013895f1077"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{nama}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="70" y="0" width="215" height="20" uuid="9b1ed651-cb08-4425-bcea-9fb449119013"/>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="290" y="0" width="120" height="20" uuid="90fbb76d-7ea7-45f9-9d1a-23e58798578d"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{nama_kategori}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="285" y="0" width="130" height="20" uuid="a558f74b-7b0c-41a6-9751-5e059e9d2a1d"/>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="420" y="0" width="60" height="20" uuid="ad9f3557-2676-4e27-8574-44ae3bb98e66"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{stok}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="415" y="0" width="70" height="20" uuid="b71e1942-10a2-4c77-9686-a411c25f1d38"/>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="490" y="0" width="60" height="20" uuid="ef2aa371-aefc-446b-b68d-a26a65a0680e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{satuan}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="485" y="0" width="70" height="20" uuid="68d9d601-8ec2-4ffb-b76d-e061d88b00be"/>
+			</rectangle>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="20" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="23" splitType="Stretch">
+			<textField>
+				<reportElement x="455" y="3" width="100" height="20" uuid="04cf3410-0898-42f6-a6df-99620f4da72f"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="40" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="10" width="555" height="20" uuid="553ea6b3-536f-4b6e-bf78-1799cdb9c00c"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Jumlah barang stok menipis: " + $V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

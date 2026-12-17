@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report_rekapMasuk" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" whenNoDataType="AllSectionsNoDetail" uuid="3fbff035-3981-49cc-8791-8258cfd0b326">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="d_dari" class="java.lang.String"/>
+	<parameter name="d_sampai" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT tmbarang.kode, tmbarang.nama, tmkategori.nama AS nama_kategori,
+	CAST(SUM(d.jumlah) AS SIGNED) AS total, tmbarang.satuan
+FROM trbarang_masuk_detail d
+JOIN trbarang_masuk h ON h.id = d.id_barang_masuk
+JOIN tmbarang ON tmbarang.id = d.id_barang
+JOIN tmkategori ON tmkategori.id = tmbarang.id_kategori
+WHERE h.tgl BETWEEN $P{d_dari} AND $P{d_sampai}
+GROUP BY tmbarang.id, tmbarang.kode, tmbarang.nama, tmkategori.nama, tmbarang.satuan
+ORDER BY total DESC, tmbarang.nama ASC]]>
+	</queryString>
+	<field name="kode" class="java.lang.String"/>
+	<field name="nama" class="java.lang.String"/>
+	<field name="nama_kategori" class="java.lang.String"/>
+	<field name="total" class="java.lang.Long"/>
+	<field name="satuan" class="java.lang.String"/>
+	<variable name="grandTotal" class="java.lang.Long" calculation="Sum">
+		<variableExpression><![CDATA[$F{total}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="79" splitType="Stretch">
+			<rectangle>
+				<reportElement x="-25" y="-30" width="604" height="109" backcolor="#2B98F0" uuid="bfb0fe50-2bcb-4c08-8d81-4c9a40904a37"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="42" width="226" height="27" forecolor="#B6E5FB" uuid="9cdffb15-bec2-4808-b430-ee8fa0a22c33"/>
+				<textElement>
+					<font size="22"/>
+				</textElement>
+				<text><![CDATA[INVENTORI BARANG]]></text>
+			</staticText>
+			<textField pattern="MMMMM dd, yyyy">
+				<reportElement x="455" y="49" width="100" height="20" forecolor="#FFFFFF" uuid="2de7d2fe-18ea-45f8-a45b-82596413b7ae"/>
+				<textElement verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="343" y="49" width="112" height="20" forecolor="#FFFFFF" uuid="3ded50ac-813b-4b7e-806b-de03c359fb39"/>
+				<textElement verticalAlignment="Bottom"/>
+				<text><![CDATA[Dicetak Pada Tanggal:]]></text>
+			</staticText>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="56" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="11" width="555" height="25" uuid="954bcc1a-41f5-445e-bcfb-58bd47d1eb5a"/>
+				<textElement textAlignment="Center">
+					<font fontName="SansSerif" size="20"/>
+				</textElement>
+				<text><![CDATA[Rekap Barang Masuk]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="36" width="555" height="18" uuid="578aa4fb-d307-475e-b16a-39d61a06a6eb"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA["Periode: " + $P{d_dari} + " s/d " + $P{d_sampai}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="30" splitType="Stretch">
+			<rectangle>
+				<reportElement mode="Opaque" x="0" y="10" width="35" height="20" backcolor="#B6E5FB" uuid="d405c60d-aa4f-4a6b-b74a-393ed13d63b5"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="10" width="35" height="20" backcolor="#B6E5FB" uuid="7b36bcd5-2f28-4acd-92b4-08741503a7a5"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[NO]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Opaque" x="35" y="10" width="60" height="20" backcolor="#B6E5FB" uuid="5a0ba9a7-232f-49ff-859a-d96b8a79f2b2"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="35" y="10" width="60" height="20" backcolor="#B6E5FB" uuid="35582b6f-8ff9-4b57-845e-77ff6361d9ad"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[KODE]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Opaque" x="95" y="10" width="200" height="20" backcolor="#B6E5FB" uuid="d34580d2-e6db-4546-8051-8fb0d3a09124"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="95" y="10" width="200" height="20" backcolor="#B6E5FB" uuid="e12efae6-8cc1-4012-b3b5-2576b07dc897"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[NAMA BARANG]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Opaque" x="295" y="10" width="110" height="20" backcolor="#B6E5FB" uuid="0ed2f060-ff5d-403a-b1d5-5e8269c0c0d4"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="295" y="10" width="110" height="20" backcolor="#B6E5FB" uuid="bed032a5-afdc-4c97-a594-ebe6906a16e4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[KATEGORI]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Opaque" x="405" y="10" width="80" height="20" backcolor="#B6E5FB" uuid="1cb7f777-125a-4c50-893a-2911406b07be"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="405" y="10" width="80" height="20" backcolor="#B6E5FB" uuid="05802420-fed8-4eec-8653-fe6e3eb62110"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement mode="Opaque" x="485" y="10" width="70" height="20" backcolor="#B6E5FB" uuid="e1c988f3-78a6-45fd-a040-f5ba9926183c"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="485" y="10" width="70" height="20" backcolor="#B6E5FB" uuid="a0396daf-48eb-423c-b4ea-ec539831b1d4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[SATUAN]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="20" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="5" y="0" width="25" height="20" uuid="e986a1f9-69ea-456a-8f7c-85a0d61dc16c"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="0" y="0" width="35" height="20" uuid="1d718c08-4a3c-4b3f-bfdb-a18072b4a377"/>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="40" y="0" width="50" height="20" uuid="c0873d94-2485-40d4-82be-afdf92f895ed"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{kode}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="35" y="0" width="60" height="20" uuid="0f620ef2-2879-4b48-91b3-a3029328f16b"/>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="100" y="0" width="190" height="20" uuid="55645b97-019b-4a4e-b93f-4288998871c8"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{nama}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="95" y="0" width="200" height="20" uuid="5e6b10c8-fd59-4780-a1aa-58af953230f1"/>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="300" y="0" width="100" height="20" uuid="81b7448d-f1bd-4bdd-851f-2a300c041483"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{nama_kategori}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="295" y="0" width="110" height="20" uuid="736fe6ac-4b88-406e-9821-1a1e8f1e3659"/>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="410" y="0" width="70" height="20" uuid="c9531369-1112-4a09-a983-c3629960cc76"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{total}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="405" y="0" width="80" height="20" uuid="5dc8ed5b-6cee-4a45-9f1b-dacbbbbd7b66"/>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="490" y="0" width="60" height="20" uuid="28abe6c2-b963-417b-a732-415249791ae9"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{satuan}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement mode="Transparent" x="485" y="0" width="70" height="20" uuid="048d92c0-8d34-4f79-b333-a4988febedbb"/>
+			</rectangle>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="20" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="23" splitType="Stretch">
+			<textField>
+				<reportElement x="455" y="3" width="100" height="20" uuid="cdacab19-625b-46eb-ae7a-05f82a0916de"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA["Halaman " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="40" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="10" width="555" height="20" uuid="430ec6e2-34d1-44bc-8420-92423243994c"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Total barang masuk: " + ($V{grandTotal} == null ? 0 : $V{grandTotal}) + "    |    Jumlah jenis barang: " + $V{REPORT_COUNT}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>
